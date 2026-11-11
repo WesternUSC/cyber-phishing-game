@@ -1171,7 +1171,7 @@ export default function DesktopSimulator() {
                         <ModuleIntro
                         moduleId="phishquest"
                         title="PhishQuest"
-                        description="Learn how to identify and respond to phishing emails. Review each message carefully, look for suspicious signs, and decide whether the email is safe or a phishing attempt."
+                        description="Learn how to identify and respond to phishing emails. Review each message carefully, look for suspicious signs, and decide whether the email is safe or a phishing attempt. This module will take approximately 15 minutes to complete."
                         icon="/usc-logo.png"
                         />
                     )
@@ -1190,7 +1190,7 @@ export default function DesktopSimulator() {
                     <ModuleIntro
                     moduleId="outlook"
                     title="Google Drive"
-                    description="Learn how to use Google Drive to organize, manage, and work with your files. This interactive guide will walk you through the key steps you need to know."
+                    description="Learn how to use Google Drive to organize, manage, and work with your files. This interactive guide will walk you through the key steps you need to know. This module will take approximately 10 minutes to complete."
                     icon="/drive_logo.webp"
                     />
                 )
@@ -1784,7 +1784,7 @@ export default function DesktopSimulator() {
                     <ModuleIntro
                     moduleId="western"
                     title="Ticketing System"
-                    description="Learn how to report an issue using our ticketing system."
+                    description="Learn how to report an issue using our ticketing system. This module will take approximately 2 minutes to complete."
                     icon="/usc-logo.png"
                     />
                 )
@@ -1803,7 +1803,7 @@ export default function DesktopSimulator() {
                     <ModuleIntro
                     moduleId="calendar"
                     title="Google Calendar"
-                    description="Learn how to effectively use Google Calendar to manage your schedule, create events, and stay organized."
+                    description="Learn how to effectively use Google Calendar to manage your schedule, create events, and stay organized. This module will take approximately 10 minutes to complete."
                     icon="/google_calendar.webp"
                     />
                 )
@@ -1822,7 +1822,7 @@ export default function DesktopSimulator() {
                     <ModuleIntro
                     moduleId="trello"
                     title="Trello"
-                    description="Learn how to communicate and collaborate effectively in Trello by adding comments to cards and working with your team."
+                    description="Learn how to communicate and collaborate effectively in Trello by adding comments to cards and working with your team. This module will take approximately 15 minutes to complete."
                     icon="/trello-logo-icon.webp"
                     />
                 )
@@ -1841,7 +1841,7 @@ export default function DesktopSimulator() {
                     <ModuleIntro
                     moduleId="rippling"
                     title="Rippling"
-                    description="Learn how to submit a time-off request through Rippling. This guide will walk you through the process step by step."
+                    description="Learn how to submit a time-off request through Rippling. This guide will walk you through the process step by step. This module will take approximately 5 minutes to complete."
                     icon="/rippling-logo.png"
                     />
                 )
@@ -1920,7 +1920,7 @@ export default function DesktopSimulator() {
                         <ModuleIntro
                         moduleId="slack"
                         title="Slack"
-                        description="Learn how to communicate and collaborate effectively in Slack. This interactive guide will walk you through the key steps you need to know."
+                        description="Learn how to communicate and collaborate effectively in Slack. This interactive guide will walk you through the key steps you need to know. This module will take approximately 2 minutes to complete."
                         icon="/slack_logo_icon.webp"
                         />
                     </div>
