@@ -34,6 +34,7 @@ interface Module {
   score: number;
   questionCount: number;
   page: Slide;
+  minutes: number;
 }
 
 interface ModuleTableOfContentsProps {
@@ -172,88 +173,103 @@ const policyIds: Record<string, string> = {
 };
 
 const modules: Omit<Module, "score">[] = [
-  { name: "Acceptable Use Policy", questionCount: 5, page: "policies" },
+  { name: "Acceptable Use Policy", questionCount: 5, page: "policies", minutes: 7 },
   {
     name: "Accessibility for Customer Service Policy",
     questionCount: 5,
     page: "cs",
+    minutes: 9
   },
-  { name: "Accessibility Policy", questionCount: 5, page: "accessibility" },
+  { name: "Accessibility Policy", questionCount: 5, page: "accessibility", minutes: 20 },
   {
     name: "Conflict of Interest Policy for USC Paid Employees",
     questionCount: 4,
     page: "conflict",
+    minutes: 8
   },
   {
     name: "Discrimination Harassment and Violence Prevention Policy",
     questionCount: 7,
     page: "disc",
+    minutes: 14
   },
   {
     name: "Discrimination Harassment and Violence Reporting Procedure",
     questionCount: 8,
     page: "disc2",
+    minutes: 20
   },
   {
     name: "Early and Safe Return to Work Policy",
     questionCount: 7,
     page: "early",
+    minutes: 20
   },
   {
     name: "Emergency Preparedness Policy",
     questionCount: 5,
     page: "emergency",
+    minutes: 12
   },
-  { name: "Hazard Reporting Policy", questionCount: 4, page: "hazard" },
+  { name: "Hazard Reporting Policy", questionCount: 4, page: "hazard", minutes: 8 },
   {
     name: "Health and Safety Responsibilities of Managers & Supervisors Policy",
     questionCount: 5,
     page: "hsrm",
+    minutes: 5
   },
   {
     name: "Health and Safety Responsibilities of Workers (Including Supplied Labour) Policy",
     questionCount: 3,
     page: "hsrw",
+    minutes: 5
   },
   {
     name: "Health and Safety Work Refusal Policy",
     questionCount: 5,
     page: "hswrp",
+    minutes: 7
   },
   {
     name: "Housekeeping and Organizing Policy",
     questionCount: 5,
     page: "housekeeping",
+    minutes: 9
   },
   {
     name: "Injury/Illness Reporting Policy",
     questionCount: 4,
     page: "injury",
+    minutes: 5
   },
-  { name: "Media Spokesperson Policy", questionCount: 4, page: "media" },
+  { name: "Media Spokesperson Policy", questionCount: 4, page: "media", minutes: 5 },
   {
     name: "Right to Disconnect Policy for USC Paid Employees",
     questionCount: 6,
     page: "disconnect",
+    minutes: 10
   },
-  { name: "Social Media Policy", questionCount: 5, page: "social" },
-  { name: "Visitor Policy", questionCount: 4, page: "visitor" },
-  { name: "Whistleblower Policy", questionCount: 4, page: "whistleblower" },
-  { name: "Workplace Conduct Policy", questionCount: 5, page: "workplace" },
+  { name: "Social Media Policy", questionCount: 5, page: "social", minutes: 5 },
+  { name: "Visitor Policy", questionCount: 4, page: "visitor", minutes: 5 },
+  { name: "Whistleblower Policy", questionCount: 4, page: "whistleblower", minutes: 5 },
+  { name: "Workplace Conduct Policy", questionCount: 5, page: "workplace", minutes: 6 },
   {
     name: "Professional Development Procedure",
     questionCount: 4,
     page: "prof",
+    minutes: 5
   },
   {
     name: "Short Term Flexibility Procedure",
     questionCount: 5,
     page: "eso",
+    minutes: 5
   },
   {
     name: "Financial Approvals and Purchasing Procedure",
     questionCount: 5,
     page: "eso",
+    minutes: 5
   },
 ];
 
@@ -490,16 +506,37 @@ export default function ModuleTableOfContents({
 
           <span
             style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
               overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-              fontWeight: isComplete ? "600" : "400",
               flex: 1,
               minWidth: 0,
+              gap: "2px",
             }}
-            title={module.name}
           >
-            {module.name}
+            <span
+              style={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                fontWeight: isComplete ? "600" : "400",
+              }}
+              title={module.name}
+            >
+              {module.name}
+            </span>
+
+            <span
+              style={{
+                fontSize: "0.7rem",
+                fontWeight: "400",
+                opacity: 0.8,
+                whiteSpace: "nowrap",
+              }}
+            >
+              This module will take approximately {module.minutes} minutes
+            </span>
           </span>
         </span>
 

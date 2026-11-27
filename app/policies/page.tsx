@@ -1,13 +1,6 @@
 'use client';
 
-import { policiesSlides } from '@/components/slides-policies';
 import { useApp } from "@/components/app-context";
-import Slideshow from '@/components/slideshow';
-import { customerServiceSlides } from '@/components/slides-customer-service';
-import { accessibilitySlides } from '@/components/slides-accessibility';
-import { conflictSlides } from '@/components/slides-conflict';
-import { discSlides } from '@/components/slidesDisc';
-import { earlySlides } from '@/components/slides-early';
 import { useEffect } from 'react';
 import { createPolicySlides } from '@/components/policy-slide-deck';
 import questionsData from '@/data/questions.json';
@@ -32,7 +25,6 @@ import visitorSlidesData from '@/data/visitorSlides.json'
 import whistleblowerSlidesData from '@/data/whistleblowerSlides.json'
 import workplaceSlidesData from '@/data/workplaceSlides.json'
 import profSlidesData from '@/data/profSlides.json'
-import BookSlideViewer from '@/components/book-slide-viewer';
 import ModuleTableOfContents from '@/components/module-title-slide';
 
 export default function PoliciesPage() {
