@@ -5,9 +5,12 @@ import React, {
   useCallback,
   useRef,
   useState,
+  useEffect,
+  FormEvent,
 } from "react";
 import HTMLFlipBook from "react-pageflip";
 import { useRouter } from 'next/navigation';
+import { useApp } from "@/components/app-context";
 
 type PageProps = {
   number: number;
@@ -184,6 +187,8 @@ export default function FlipBookSlideViewer({
   const bookRef = useRef<any>(null);
   //const [currentPage, setCurrentPage] = useState(0);
 
+  const { userData } = useApp();
+
   const [currentPage, setCurrentPage] = useState(
     Math.max(0, Math.min(initialSlide, Math.max(0, slides.length - 1)))
   );
@@ -204,7 +209,111 @@ export default function FlipBookSlideViewer({
   const [showTableOfContents, setShowTableOfContents] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
 
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
+  const [emailError, setEmailError] = useState(false);
+
+  const completionEmailAttempted = useRef(false);
+
   const router = useRouter();
+
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
+  const sendCompletionEmail2 = useCallback(async () => {
+    if (completionEmailAttempted.current) return;
+
+    completionEmailAttempted.current = true;
+
+    setSending(true);
+    setError("");
+    setSent(false);
+
+    try {
+      const response = await fetch("/api/help", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          policyTitle,
+          userName: userData.title,
+          recipientEmail: "matthew.morelli@westernusc.ca",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to send email");
+      }
+
+      setSent(true);
+
+      console.log("Policy completion email sent!");
+
+    } catch (err) {
+      console.error("Policy completion email error:", err);
+
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to send completion email."
+      );
+
+      // allow another attempt if sending failed
+      completionEmailAttempted.current = false;
+
+    } finally {
+      setSending(false);
+    }
+  }, [policyTitle, userData]);
+
+  const sendCompletionEmail = useCallback(async () => {
+    if (completionEmailAttempted.current) return;
+
+    completionEmailAttempted.current = true;
+
+    setIsSendingEmail(true);
+    setEmailError(false);
+
+    try {
+      const response = await fetch("/api/send-policy-completion", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          policyTitle,
+          userName: userData.name,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send completion email.");
+      }
+
+      setEmailSent(true);
+
+    } catch (error) {
+      console.error("Email notification failed:", error);
+      setEmailError(true);
+
+      completionEmailAttempted.current = false;
+
+    } finally {
+      setIsSendingEmail(false);
+    }
+  }, [policyTitle]);
+
+  useEffect(() => {
+    if (showCompletedModal) {
+      sendCompletionEmail();
+      //sendCompletionEmail2();
+    }
+  }, [showCompletedModal, sendCompletionEmail]);
 
   const onFlip = useCallback((event: { data: number }) => {
     setCurrentPage(event.data);

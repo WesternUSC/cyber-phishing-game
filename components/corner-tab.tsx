@@ -8,7 +8,7 @@ export function CornerTab() {
   const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   const handleHomeClick = () => {
-    router.push("/home");
+    router.push("/");
   };
 
   const router = useRouter();

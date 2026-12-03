@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
@@ -5,18 +6,22 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
   try {
-    const { message, recipientEmail } = await request.json();
+    const {
+      policyTitle,
+      userName,
+      recipientEmail,
+    } = await request.json();
 
-    if (!message?.trim()) {
+    if (!policyTitle?.trim()) {
       return NextResponse.json(
-        { error: "Message is required." },
+        { error: "Policy title is required." },
         { status: 400 }
       );
     }
 
-    if (!recipientEmail?.trim()) {
+    if (!userName?.trim()) {
       return NextResponse.json(
-        { error: "Email address is required." },
+        { error: "User name is required." },
         { status: 400 }
       );
     }
@@ -25,15 +30,22 @@ export async function POST(request: Request) {
       from: "onboarding@resend.dev",
       to: ["matthew.morelli@westernusc.ca"],
       replyTo: recipientEmail,
-      subject: "New Help Chat Message",
+      subject: "Policy Completion Notification",
       html: `
-        <h2>New Help Chat Message</h2>
+        <h2>Policy Completed!</h2>
 
-        <p><strong>From:</strong> ${recipientEmail}</p>
+        <p>
+          <strong>User:</strong> ${userName}
+        </p>
 
-        <p><strong>Message:</strong></p>
+        <p>
+          <strong>Completed Policy:</strong> ${policyTitle}
+        </p>
 
-        <p>${message.replace(/\n/g, "<br />")}</p>
+        <p>
+          The user has successfully completed
+          the knowledge check with a score of 100%.
+        </p>
       `,
     });
 
@@ -41,7 +53,7 @@ export async function POST(request: Request) {
       console.error("Resend error:", error);
 
       return NextResponse.json(
-        { error: error.message || "Resend failed to send the email." },
+        { error: error.message },
         { status: 500 }
       );
     }
@@ -50,6 +62,7 @@ export async function POST(request: Request) {
       success: true,
       id: data?.id,
     });
+
   } catch (error) {
     console.error("API error:", error);
 
@@ -58,7 +71,7 @@ export async function POST(request: Request) {
         error:
           error instanceof Error
             ? error.message
-            : "An unexpected error occurred.",
+            : "Unexpected error occurred.",
       },
       { status: 500 }
     );

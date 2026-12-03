@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Certificate } from "./slides";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/components/app-context";
+import WesternPopup from "@/components/western-popup";
 
 type TrainingOption = {
   id: string;
@@ -152,6 +153,8 @@ export default function Selection({
   const router = useRouter();
   const { userData, setUserData } = useApp();
 
+  const [showUnavailablePopup, setShowUnavailablePopup] = useState(false);
+
   const [selectedId, setSelectedId] = useState(options[0]?.id ?? "");
 
   const [selectedPolicyId, setSelectedPolicyId] = useState(
@@ -296,6 +299,12 @@ export default function Selection({
     }
   };
 
+  const isCommunicationsCoordinator = title.trim().toLowerCase() === "communications coordinator";
+
+  const isModuleLocked = (optionId: string) => {
+    return isCommunicationsCoordinator && optionId !== "2";
+  };
+
   const handleBack = () => {
     setPoliciesPage(false);
   };
@@ -347,6 +356,13 @@ export default function Selection({
 
   return (
     <div style={styles.page}>
+
+      <WesternPopup
+        show={showUnavailablePopup}
+        title="Module Unavailable"
+        message="This module is currently unavailable."
+        onClose={() => setShowUnavailablePopup(false)}
+      />
 
       {open && (
         <div
@@ -754,6 +770,11 @@ export default function Selection({
                   : ""
               }`}
               onClick={() => {
+                if (isModuleLocked(option.id)) {
+                  setShowUnavailablePopup(true);
+                  return;
+                }
+
                 if (isOnboarding && isIsoCardFlipped) {
                   setIsIsoCardFlipped(false);
                   return;
@@ -764,6 +785,11 @@ export default function Selection({
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
+
+                  if (isModuleLocked(option.id)) {
+                    setShowUnavailablePopup(true);
+                    return;
+                  }
 
                   if (isOnboarding && isIsoCardFlipped) {
                     setIsIsoCardFlipped(false);

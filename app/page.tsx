@@ -361,10 +361,17 @@ export default function HomePage() {
       onClose={() => setShowPopup(false)}
     />
 
-    <AskUSCModal
+    {/* <AskUSCModal
       isOpen={askOpen}
       onClose={() => setAskOpen(false)}
       questionText={question}
+    /> */}
+
+    <WesternPopup
+      show={askOpen}
+      title="Unavailable"
+      message="The USC Assistant is currently unavailable."
+      onClose={() => setAskOpen(false)}
     />
     
     {open && (

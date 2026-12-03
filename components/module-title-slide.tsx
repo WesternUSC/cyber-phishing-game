@@ -706,7 +706,7 @@ export default function ModuleTableOfContents({
             boxSizing: "border-box",
           }}
         >
-          <div
+         <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
