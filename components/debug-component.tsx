@@ -11,7 +11,7 @@ interface DebugTabProps {
 export function DebugTab({ onReset }: DebugTabProps) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
