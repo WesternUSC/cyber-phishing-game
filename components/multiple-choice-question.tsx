@@ -165,6 +165,12 @@ const MultipleChoiceQuestion: React.FC<MultipleChoiceQuestionProps> = ({
       ANSWERS_KEY = "prof-answers";
       break;
 
+      
+    case "short":
+      SCORE_KEY = "short-score";
+      ANSWERS_KEY = "short-answers";
+      break;
+
     default:
       SCORE_KEY = "acceptable-use-score";
       ANSWERS_KEY = "acceptable-use-answers";

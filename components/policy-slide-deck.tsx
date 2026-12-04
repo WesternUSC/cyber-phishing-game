@@ -939,6 +939,10 @@ function PolicyStyles() {
           padding: 6px 8px;
         }
       }
+
+      .policy-summary__details .smaller-font {
+        font-size: 12px;
+      }
     `}</style>
   );
 }
@@ -1017,6 +1021,8 @@ function PolicySummarySlide({
   description?: string;
   scope?: string;
 }) {
+  const useSmallerFont = description?.includes("early and safe return to work");
+
   return (
     <section className="policy-slide">
       <SlideHeader title={title} />
@@ -1043,7 +1049,9 @@ function PolicySummarySlide({
         {(description || scope) && (
           <div className="policy-summary__details">
             {description && (
-              <p>{normalizeText(description)}</p>
+              <p className={useSmallerFont ? "smaller-font" : ""}>
+                {normalizeText(description)}
+              </p>
             )}
             {scope && <p>{normalizeText(scope)}</p>}
           </div>

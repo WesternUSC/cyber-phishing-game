@@ -308,17 +308,39 @@ export default function FlipBookSlideViewer({
     }
   }, [policyTitle]);
 
-  useEffect(() => {
-    if (showCompletedModal) {
-      sendCompletionEmail();
-      //sendCompletionEmail2();
-    }
-  }, [showCompletedModal, sendCompletionEmail]);
+  // useEffect(() => {
+  //   if (showCompletedModal) {
+  //     sendCompletionEmail();
+  //   }
+  // }, [showCompletedModal, sendCompletionEmail]);
 
-  const onFlip = useCallback((event: { data: number }) => {
-    setCurrentPage(event.data);
-    setIsFlipping(false);
-  }, []);
+  const onFlip = useCallback(
+    (event: { data: number }) => {
+      setCurrentPage(event.data);
+      setIsFlipping(false);
+
+      const quizSlides = slides
+        .map((slide, index) => ({ slide, index }))
+        .filter(({ slide }) => slide.isMultipleChoice);
+
+      const lastQuizSlide = quizSlides[quizSlides.length - 1];
+
+      if (!lastQuizSlide) return;
+
+      const lastQuizPageIndex = lastQuizSlide.index + 1;
+
+      if (event.data > lastQuizPageIndex) {
+        const handled = validateKnowledgeCheck();
+
+        if (handled) {
+          requestAnimationFrame(() => {
+            bookRef.current?.pageFlip()?.turnToPage(lastQuizPageIndex);
+          });
+        }
+      }
+    },
+    [slides]
+  );
 
   const onChangeState = useCallback((event: { data: string }) => {
     setIsFlipping(event.data === "flipping");
@@ -443,6 +465,35 @@ export default function FlipBookSlideViewer({
     bookRef.current?.pageFlip()?.turnToPage(targetPageIndex);
   };
 
+  const validateKnowledgeCheck = () => {
+    const quizSlides = slides
+      .map((slide, index) => ({ slide, index }))
+      .filter(({ slide }) => slide.isMultipleChoice);
+
+    const lastQuizSlide = quizSlides[quizSlides.length - 1];
+
+    if (!lastQuizSlide) return false;
+
+    const { quizScoreKey, quizAnswersKey } = lastQuizSlide.slide;
+
+    if (!quizScoreKey || !quizAnswersKey) return false;
+
+    const score = Number(localStorage.getItem(quizScoreKey) || "0");
+
+    const totalQuestions = quizSlides.length;
+
+    const percentage =
+      totalQuestions > 0 ? (score / totalQuestions) * 100 : 100;
+
+    if (percentage < 100) {
+      setShowQuizModal(true);
+      return true;
+    }
+
+    setShowCompletedModal(true);
+    return true;
+  };
+
   const finishedPolicy = () => {
     router.push("/policies");
   }
@@ -454,6 +505,7 @@ export default function FlipBookSlideViewer({
 
   const nextPage = () => {
     if (isFlipping) return;
+
     const pageFlip = bookRef.current?.pageFlip();
 
     if (!pageFlip) return;
@@ -461,54 +513,22 @@ export default function FlipBookSlideViewer({
     const currentIndex = pageFlip.getCurrentPageIndex();
 
     const quizSlides = slides
-        .map((slide, index) => ({ slide, index }))
-        .filter(({ slide }) => slide.isMultipleChoice);
+      .map((slide, index) => ({ slide, index }))
+      .filter(({ slide }) => slide.isMultipleChoice);
 
     const lastQuizSlide = quizSlides[quizSlides.length - 1];
 
     if (lastQuizSlide) {
-        const lastQuizPageIndex = lastQuizSlide.index + 1;
+      const lastQuizPageIndex = lastQuizSlide.index + 1;
 
-        const isLastQuizSlideVisible =
+      const isLastQuizSlideVisible =
         currentIndex === lastQuizPageIndex ||
         currentIndex + 1 === lastQuizPageIndex;
 
-        if (isLastQuizSlideVisible) {
-        const { quizScoreKey, quizAnswersKey } = lastQuizSlide.slide;
-
-        if (quizScoreKey && quizAnswersKey) {
-            const score = Number(
-            localStorage.getItem(quizScoreKey) || "0"
-            );
-
-            const storedAnswers = localStorage.getItem(quizAnswersKey);
-
-            let answers: Record<string, string> = {};
-
-            if (storedAnswers) {
-            try {
-                answers = JSON.parse(storedAnswers);
-            } catch {
-                answers = {};
-            }
-            }
-
-            const totalQuestions = quizSlides.length;
-
-            const percentage =
-            totalQuestions > 0
-                ? (score / totalQuestions) * 100
-                : 100;
-
-            if (percentage < 100) {
-            setShowQuizModal(true);
-            return;
-            }
-            
-            setShowCompletedModal(true);
-            return;
-        }
-        }
+      if (isLastQuizSlideVisible) {
+        validateKnowledgeCheck();
+        return;
+      }
     }
 
     pageFlip.flipNext();

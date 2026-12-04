@@ -26,6 +26,7 @@ import visitorSlidesData from '@/data/visitorSlides.json'
 import whistleblowerSlidesData from '@/data/whistleblowerSlides.json'
 import workplaceSlidesData from '@/data/workplaceSlides.json'
 import profSlidesData from '@/data/profSlides.json'
+import shortSlidesData from '@/data/shortSlides.json'
 import BookSlideViewer from '@/components/book-slide-viewer';
 import FlipBookSlideViewer from "@/components/flipbook-slides";
 
@@ -116,6 +117,9 @@ export default function PolicyPageClient() {
             case 'prof':
                 return createPolicySlides(profSlidesData, questionsData.questionsProf, userData.name, "prof", "prof-score");
 
+            case 'short':
+                return createPolicySlides(shortSlidesData, questionsData.questionsShort, userData.name, "short", "short-score");
+
             default:
                 return createPolicySlides(policiesSlidesData, questionsData.questionsAcceptableUse, userData.name, "policies", "acceptable-use-score");
         }
@@ -143,6 +147,7 @@ export default function PolicyPageClient() {
         whistleblower: "Whistleblower Policy",
         workplace: "Workplace Conduct Policy",
         prof: "Professional Development Procedure",
+        short: "Short Term Flexibility Procedure",
         eso: "Short Term Flexibility Procedure",
     };
 

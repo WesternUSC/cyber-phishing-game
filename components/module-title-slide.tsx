@@ -27,7 +27,8 @@ type Slide =
   | "visitor"
   | "whistleblower"
   | "workplace"
-  | "prof";
+  | "prof"
+  | "short";
 
 interface Module {
   name: string;
@@ -62,6 +63,10 @@ const policyDownloads: Record<string, [string, string]> = {
   "6": [
     "/pdfs/Discrimination Harassment and Violence Prevention Policy.pdf",
     "/pdfs/Discrimination_Harassment_and_Violence_Prevention_Policy_Summary_and_Quiz.pdf",
+  ],
+  "7": [
+    "/pdfs/Discrimination Harassment and Violence Reporting Procedure.pdf",
+    "/pdfs/Discrimination_Harassment_and_Violence_Reporting_Procedure_Summary_and_Quiz.pdf",
   ],
   "8": [
     "/pdfs/Early and Safe Return to Work Policy.pdf",
@@ -119,6 +124,14 @@ const policyDownloads: Record<string, [string, string]> = {
     "/pdfs/Workplace Conduct Policy.pdf",
     "/pdfs/Workplace_Conduct_Policy_Summary_and_Quiz.pdf",
   ],
+  "22": [
+    "/pdfs/Professional Development Policy.pdf",
+    "/pdfs/Professional_Development_Policy_Summary_and_Quiz.pdf",
+  ],
+  "23": [
+    "/pdfs/2026_Short Term Flexibility Procedure.pdf",
+    "/pdfs/Short_Term_Flexibility_Procedure_Summary_and_Quiz.pdf",
+  ],
 };
 
 const scoreStorageKeys: Record<string, string> = {
@@ -127,7 +140,7 @@ const scoreStorageKeys: Record<string, string> = {
   "Accessibility Policy": "accessibility-score",
   "Conflict of Interest Policy for USC Paid Employees": "conflict-score",
   "Discrimination Harassment and Violence Prevention Policy": "disc-score",
-  "Discrimination Harassment and Violence Reporting Policy": "disc2-score",
+  "Discrimination Harassment and Violence Reporting Procedure": "disc2-score",
   "Early and Safe Return to Work Policy": "early-score",
   "Emergency Preparedness Policy": "emergency-score",
   "Hazard Reporting Policy": "hazard-score",
@@ -145,6 +158,7 @@ const scoreStorageKeys: Record<string, string> = {
   "Whistleblower Policy": "whistleblower-score",
   "Workplace Conduct Policy": "workplace-score",
   "Professional Development Policy": "prof-score",
+  "Short Term Flexibility Procedure": "short-score"
 };
 
 const policyIds: Record<string, string> = {
@@ -153,7 +167,7 @@ const policyIds: Record<string, string> = {
   "Accessibility Policy": "4",
   "Conflict of Interest Policy for USC Paid Employees": "5",
   "Discrimination Harassment and Violence Prevention Policy": "6",
-  "Discrimination Harassment and Violence Reporting Policy": "7",
+  "Discrimination Harassment and Violence Reporting Procedure": "7",
   "Early and Safe Return to Work Policy": "8",
   "Emergency Preparedness Policy": "9",
   "Hazard Reporting Policy": "10",
@@ -170,6 +184,7 @@ const policyIds: Record<string, string> = {
   "Whistleblower Policy": "20",
   "Workplace Conduct Policy": "21",
   "Professional Development Policy": "22",
+  "Short Term Flexibility Procedure": "23"
 };
 
 const modules: Omit<Module, "score">[] = [
@@ -180,7 +195,7 @@ const modules: Omit<Module, "score">[] = [
     page: "cs",
     minutes: 9
   },
-  { name: "Accessibility Policy", questionCount: 5, page: "accessibility", minutes: 20 },
+  { name: "Accessibility Policy", questionCount: 8, page: "accessibility", minutes: 20 },
   {
     name: "Conflict of Interest Policy for USC Paid Employees",
     questionCount: 4,
@@ -214,7 +229,7 @@ const modules: Omit<Module, "score">[] = [
   { name: "Hazard Reporting Policy", questionCount: 4, page: "hazard", minutes: 8 },
   {
     name: "Health and Safety Responsibilities of Managers & Supervisors Policy",
-    questionCount: 5,
+    questionCount: 4,
     page: "hsrm",
     minutes: 5
   },
@@ -254,23 +269,17 @@ const modules: Omit<Module, "score">[] = [
   { name: "Whistleblower Policy", questionCount: 4, page: "whistleblower", minutes: 5 },
   { name: "Workplace Conduct Policy", questionCount: 5, page: "workplace", minutes: 6 },
   {
-    name: "Professional Development Procedure",
+    name: "Professional Development Policy",
     questionCount: 4,
     page: "prof",
     minutes: 5
   },
   {
     name: "Short Term Flexibility Procedure",
-    questionCount: 5,
-    page: "eso",
+    questionCount: 4,
+    page: "short",
     minutes: 5
-  },
-  {
-    name: "Financial Approvals and Purchasing Procedure",
-    questionCount: 5,
-    page: "eso",
-    minutes: 5
-  },
+  }
 ];
 
 export default function ModuleTableOfContents({

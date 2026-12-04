@@ -1,0 +1,111 @@
+{
+    "titleSlide": {
+        "title": "Short Term Flexibility Procedure",
+        "subtitle": "",
+        "moduleTitle": "Short Term Flexibility Procedure",
+        "desc": ""
+    },
+    "policiesSlide": {
+        "title": "Policy Summary",
+        "table": [
+            {
+                "label": "Authority",
+                "value": "Chief Operating Officer"
+            },
+            {
+                "label": "Date Ratified",
+                "value": "August 2026"
+            },
+            {
+                "label": "Next Review Date",
+                "value": "AUgust 2027"
+            },
+            {
+                "label": "Previous Amendments",
+                "value": "None listed"
+            },
+            {
+                "label": "Delegate(s)",
+                "value": "Senior Manager, People and Development"
+            }
+        ],
+        "description": "This procedure reflects the USC's commitment to supporting employees who, for reasons outside their control, may require short term flexibility. It applies to all USC employees, including hired and elected positions, but not to situations requiring formal accommodation under legislation or other USC policies. Flexibility is considered for specific inclement weather situations (road closures and regional travel advisories) and for temporary extenuating life circumstances, and may take the form of adjusted hours, remote work, or workload adjustment. Requests go through the employee's Senior Manager, result in a time-limited plan with defined outcomes, require Chief Operating Officer approval, and are reviewed every 30 days.",
+        "scope": ""
+    },
+    "useSlide": {
+        "title": "Key Takeaways",
+        "items": [
+            "Applies to all USC employees, including hired and elected positions; it does not apply to circumstances requiring formal accommodations covered by legislation or other USC policies.",
+            "The Senior Manager, People and Development administers the procedure; the COO administers it if that role is conflicted.",
+            "For inclement weather, flexibility is considered only for road closures (major roads closed that prevent attendance) or regional travel advisories affecting employees who commute from surrounding communities, where the advisory does not apply within London.",
+            "Extenuating life circumstances, such as caregiving for family members, managing personal health issues, or returning to work after leave, may be considered where the circumstances are temporary (fixed in term) and the work can still reasonably be completed.",
+            "Possible adjustments include adjusted hours of work, remote work, and workload adjustment; not all adjustments are available to all positions, and other types of leave in addition to sick and vacation leave may be considered where remote work isn't possible.",
+            "For inclement weather, employees identify their travel limitations to their Senior Manager; if approved, the Senior Manager informs the Senior Manager, People and Development and the COO for information.",
+            "For other work adjustments, the employee requests them from their Senior Manager, who works with the employee and the Senior Manager, People and Development to draft a plan with a set time frame and defined work outcomes.",
+            "The COO must approve any workplace adjustments, and all approved plans must be reviewed every 30 days.",
+            "The procedure is evaluated annually."
+        ]
+    },
+    "slideOne": {
+        "title": "1. SCOPE",
+        "oneOne": "This policy applies to all USC employees, including hired and elected positions.",
+        "oneTwo": "This procedure does not apply to circumstances requiring formal accommodations that are covered through legislation or other USC policies."
+    },
+    "slideTwo": {
+        "title": "2. ADMINISTRATION",
+        "twoOne": "The Senior Manager, People and Development is responsible for administering the provisions of this Policy. In the event the Senior Manager, People and Development is conflicted, the Chief Operating Officer shall be responsible for administering the Policy."
+    },
+    "slideThree": {
+        "title": "3. APPLICATION",
+        "threeOne": {
+            "intro": "Inclement weather is a regular feature of winters in our location. Flexibility will only be considered in the following situations:",
+            "items": [
+                "1. Road closures: major roads are closed and prevent employees from attending work.",
+                "2. Regional Travel Advisories: employees commuting from surrounding communities may, on occasion, be subject to travel advisories that do not apply within London. In those cases, flexibility may be considered."
+            ]
+        },
+        "threeTwo": "Extenuating Life Circumstances; in the course of an employee's life, they may be subject to circumstances that may impact their ability to complete their work in the normal workplace structure. In an effort to provide a supportive work environment, the USC shall consider flexible work arrangements where those circumstances are known to be fixed in term (i.e. temporary) and work can still reasonably be completed.",
+        "threeThree": {
+            "intro": "Examples of extenuating life circumstances include but are not limited to:",
+            "items": [
+                "1. Caregiving for family members",
+                "2. Manage personal health issues",
+                "3. Returning to work after leave"
+            ]
+        }
+    },
+    "slideFour": {
+        "title": "4. ADJUSTMENTS",
+        "fourOne": {
+            "intro": "Possible work adjustments may include but are not limited to:",
+            "items": [
+                "1. Adjusted hours of work",
+                "2. Remote work",
+                "3. Workload adjustment"
+            ]
+        },
+        "fourTwo": {
+            "intro": "Not all adjustments will be available to all positions, depending on the nature of the work. Every effort will be made to apply the principle of flexibility in a way that makes sense for the employee and the corporation.",
+            "items": [
+                "1. Access to other types of leave to be used in addition to sick and vacation leave may be considered for those employees for whom remote work is not possible."
+            ]
+        }
+    },
+    "slideFive": {
+        "title": "5. PROCESS",
+        "fiveOne": "In cases of inclement weather, employees must identify their travel limitations to their Senior Manager. If approved by the Senior Manager, it is the responsibility of that Senior Manager to inform the Senior Manager, People and Development and the Chief Operating Officer for information.",
+        "fiveTwo": "Employees seeking work adjustments must make the request to their Senior Manager.",
+        "fiveThree": {
+            "intro": "The Senior Manager will work with the employee and Senior Manager People and Development to draft a plan.",
+            "items": [
+                "1. This plan must have a set time frame and defined work outcomes to be met over the time for which flexibility is requested."
+            ]
+        },  
+        "fiveFour": "The Chief Operating Officer must approve any workplace adjustments.",
+        "fiveFive": "All approved plans must be reviewed every 30 days."
+    },
+    "slideSix": {
+        "title": "6. EVALUATION",
+        "sixOne": "This procedure will be evaluated annually."
+    }
+}

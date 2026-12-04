@@ -2690,5 +2690,107 @@
       "correctAnswer": "A",
       "explanation": "Sections 4.2 and 4.3 state all Executive professional development must be pre-approved, with approval details in the Professional Development Procedure."
     }
+  ],
+  "questionsShort": [
+    {
+      "category": "short",
+      "id": "q1",
+      "question": "An employee commutes from a nearby town that is under a regional travel advisory, although the advisory does not apply within London and London roads remain open. Can flexibility be considered?",
+      "options": [
+        {
+          "label": "A",
+          "text": "No, because London roads are open."
+        },
+        {
+          "label": "B",
+          "text": "Yes, automatically, with no request needed."
+        },
+        {
+          "label": "C",
+          "text": "Yes — regional travel advisories are one of the situations where flexibility may be considered, and the employee identifies their travel limitations to their Senior Manager."
+        },
+        {
+          "label": "D",
+          "text": "Only if every major road in the region is closed."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Section 3.a.ii allows flexibility to be considered for regional travel advisories affecting employees commuting from surrounding communities, and section 5.a requires the employee to identify travel limitations to their Senior Manager."
+    },
+    {
+      "category": "short",
+      "id": "q2",
+      "question": "An employee asks for adjusted hours for two months to care for a family member, and their Senior Manager and the Senior Manager, People and Development have drafted a plan. Who must approve it?",
+      "options": [
+        {
+          "label": "A",
+          "text": "The Chief Operating Officer."
+        },
+        {
+          "label": "B",
+          "text": "The Senior Manager alone."
+        },
+        {
+          "label": "C",
+          "text": "The Senior Manager, People and Development alone."
+        },
+        {
+          "label": "D",
+          "text": "The Joint Health and Safety Committee."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Section 5.d states the Chief Operating Officer must approve any workplace adjustments."
+    },
+    {
+      "category": "short",
+      "id": "q3",
+      "question": "A flexibility plan for an employee returning from leave has just been approved. How often must it be reviewed?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Every 90 days."
+        },
+        {
+          "label": "B",
+          "text": "Once a year."
+        },
+        {
+          "label": "C",
+          "text": "Only when the plan ends."
+        },
+        {
+          "label": "D",
+          "text": "Every 30 days."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Section 5.e states all approved plans must be reviewed every 30 days."
+    },
+    {
+      "category": "short",
+      "id": "q4",
+      "question": "An employee with a permanent condition that requires formal accommodation under legislation asks to use this procedure instead. Does the procedure apply?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Yes, it is the primary route for all accommodation requests."
+        },
+        {
+          "label": "B",
+          "text": "No — it does not apply to circumstances requiring formal accommodations covered through legislation or other USC policies."
+        },
+        {
+          "label": "C",
+          "text": "Only if the COO makes an exception."
+        },
+        {
+          "label": "D",
+          "text": "Only if the employee holds an elected position."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Section 1.b states the procedure does not apply to circumstances requiring formal accommodations covered through legislation or other USC policies."
+    }
   ]
 }
