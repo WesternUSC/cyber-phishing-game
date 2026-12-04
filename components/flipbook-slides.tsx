@@ -222,6 +222,21 @@ export default function FlipBookSlideViewer({
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const playSound = () => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio("/sounds/page-flip.mp3");
+      audioRef.current.volume = 0.4;
+    }
+
+    audioRef.current.currentTime = 0;
+
+    audioRef.current.play().catch((error) => {
+      console.warn("Audio playback failed:", error);
+    });
+  };
+
   const sendCompletionEmail2 = useCallback(async () => {
     if (completionEmailAttempted.current) return;
 
@@ -308,11 +323,11 @@ export default function FlipBookSlideViewer({
     }
   }, [policyTitle]);
 
-  // useEffect(() => {
-  //   if (showCompletedModal) {
-  //     sendCompletionEmail();
-  //   }
-  // }, [showCompletedModal, sendCompletionEmail]);
+  useEffect(() => {
+    if (showCompletedModal) {
+      sendCompletionEmail();
+    }
+  }, [showCompletedModal, sendCompletionEmail]);
 
   const onFlip = useCallback(
     (event: { data: number }) => {
@@ -342,9 +357,23 @@ export default function FlipBookSlideViewer({
     [slides]
   );
 
+  // const onChangeState = useCallback((event: { data: string }) => {
+  //   setIsFlipping(event.data === "flipping");
+  // }, []);
+
   const onChangeState = useCallback((event: { data: string }) => {
-    setIsFlipping(event.data === "flipping");
-  }, []);
+    if (event.data === "flipping" && !isFlipping) {
+      if (!isMuted) {
+        playSound();
+      }
+
+      setIsFlipping(true);
+    }
+
+    if (event.data === "read") {
+      setIsFlipping(false);
+    }
+  }, [isFlipping, isMuted]);
 
   const getQuizSlides = () => {
     return slides
